@@ -1622,7 +1622,7 @@ function renderQuestion(code, i, q) {
         </div>
         <div class="feedback" id="fb-${cleanId(code)}-${i}"></div>
         <div class="actions">
-          <button class="btn hint" onclick="toggleReveal('hint-' + cleanId(code) + '-' + i)">💡 İpucu</button>
+          <button class="btn hint" data-target="hint-${cleanId(code)}-${i}" onclick="toggleReveal(this.dataset.target)">💡 İpucu</button>
           ${status ? `<button class="btn retry" onclick="retryQuestion('${code}', ${i})">↺ Tekrar Dene</button>` : ''}
         </div>
         <div class="reveal hint-box" id="hint-${cleanId(code)}-${i}">
@@ -1638,7 +1638,7 @@ function renderQuestion(code, i, q) {
         <div class="question-text">${q.text}</div>
         <div class="open-prompt">${q.prompt || '📝 Cevabını defterine yaz, hazır olduğunda butona bas.'}</div>
         <div class="actions">
-          <button class="btn hint" onclick="toggleReveal('hint-' + cleanId(code) + '-' + i)">💡 İpucu</button>
+          <button class="btn hint" data-target="hint-${cleanId(code)}-${i}" onclick="toggleReveal(this.dataset.target)">💡 İpucu</button>
           <button class="btn thought" onclick="showOpenAnswer('${code}', ${i})">✍️ Cevabımı Düşündüm, Doğrusunu Göster</button>
         </div>
         <div class="reveal hint-box" id="hint-${cleanId(code)}-${i}">
